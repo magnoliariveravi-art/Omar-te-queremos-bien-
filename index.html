@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+<title>What it makes you "you"</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    overflow:hidden;
+    font-family:Arial, Helvetica, sans-serif;
+
+    background:url("hora_santa.jpg") center center;
+    background-size:cover;
+    background-repeat:no-repeat;
+
+    width:100vw;
+    height:100vh;
+
+}
+
+#contenedor{
+
+    position:relative;
+    width:100%;
+    height:100%;
+
+}
+
+/* Imagen botón */
+
+#inicio{
+
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    cursor:pointer;
+    transition:.5s;
+    z-index:100;
+
+}
+
+#inicio img{
+
+    width:180px;
+    transition:.4s;
+
+}
+
+#inicio img:hover{
+
+    transform:scale(1.1);
+
+}
+
+.foto{
+
+    position:absolute;
+
+    width:240px;
+    height:170px;
+
+    overflow:hidden;
+
+    border-radius:15px;
+
+    box-shadow:0px 8px 20px rgba(0,0,0,.35);
+
+    animation:aparecer .8s;
+
+}
+
+.foto img{
+
+    width:100%;
+    height:100%;
+    object-fit:cover;
+
+}
+
+.texto{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:100%;
+
+    padding:10px;
+
+    color:white;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    text-align:center;
+
+    background:linear-gradient(transparent,rgba(0,0,0,.75));
+
+}
+
+@keyframes aparecer{
+
+0%{
+
+opacity:0;
+transform:scale(.2);
+
+}
+
+100%{
+
+opacity:1;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="contenedor">
+
+<div id="inicio">
+
+<img src="envelope.png" onclick="comenzar()">
+
+</div>
+
+</div>
+
+<script>
+
+// Ahora la colección puede contener imágenes y videos
+const fotos=[
+    { tipo: 'img', src: 'IMG-20260809-WA0010.jpg', texto: 'a' },
+    { tipo: 'img', src: 'IMG-20260809-WA0011.jpg', texto: 'n' },
+    { tipo: 'img', src: 'IMG-20260809-WA0012.jpg', texto: 'g' },
+    { tipo: 'img', src: 'IMG-20260809-WA0013.jpg', texto: 'e' },
+    { tipo: 'img', src: 'IMG-20260809-WA0014.jpg', texto: 'l' },
+    { tipo: 'img', src: 'IMG-20260812-WA0002.jpg', texto: '....' },
+    { tipo: 'img', src: 'IMG-20260812-WA0003.jpg', texto: 'o' },
+    { tipo: 'img', src: 'IMG-20260812-WA0004.jpg', texto: 'm' },
+    { tipo: 'img', src: '20240616_184843.jpg', texto: 'a' },
+    { tipo: 'img', src: '20250301_113217.jpg', texto: 'r' },
+    { tipo: 'img', src: '20250420_150401.jpg', texto: '.....' },
+    { tipo: 'img', src: '20250427_125356.jpg', texto: '.....' },
+
+    
+    
+
+];
+
+let indice=0;
+
+function comenzar(){
+
+document.getElementById("inicio").style.display="none";
+
+mostrar();
+
+}
+
+function mostrar(){
+
+if(indice>=fotos.length) return;
+
+const div=document.createElement("div");
+
+div.className="foto";
+
+let ancho=window.innerWidth-260;
+let alto=window.innerHeight-190;
+
+let x=Math.random()*ancho;
+let y=Math.random()*alto;
+
+let giro=Math.random()*30-15;
+
+div.style.left=x+"px";
+div.style.top=y+"px";
+div.style.transform="rotate("+giro+"deg)";
+
+// crear contenido según tipo (imagen o video)
+if(fotos[indice].tipo === 'video'){
+    const video = document.createElement('video');
+    video.src = fotos[indice].src;
+    video.autoplay = true;
+    video.muted = true; // evitar bloqueo de autoplay
+    video.loop = true;
+    video.playsInline = true;
+    video.style.width = '100%';
+    video.style.height = '100%';
+    video.style.objectFit = 'cover';
+    div.appendChild(video);
+} else {
+    const img = document.createElement('img');
+    img.src = fotos[indice].src;
+    div.appendChild(img);
+}
+
+const textoDiv = document.createElement('div');
+textoDiv.className = 'texto';
+textoDiv.textContent = fotos[indice].texto || '';
+div.appendChild(textoDiv);
+
+document.getElementById("contenedor").appendChild(div);
+
+indice++;
+
+setTimeout(mostrar,1200);
+
+}
+
+</script>
+
+</body>
+</html>
